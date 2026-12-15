@@ -412,3 +412,67 @@ kbd{font:800 13px/1 var(--body);background:var(--cream);color:var(--wine);border
 .prow--ctl>.grp:last-child{gap:8px}
 .prow--ctl .hint{margin-left:14px}
 .prow .gl.gl--rev{margin-left:30px;margin-right:12px}
+
+/* ── Cherry Bank (ATM) ── */
+.pn-right{display:flex;align-items:center;gap:10px}
+.pn-atm{display:inline-flex;align-items:center;gap:8px;font:900 15px/1 var(--display);font-variation-settings:var(--fvs);text-transform:uppercase;text-decoration:none;color:var(--wine);background:var(--cream);padding:11px 16px;border-radius:999px;outline:2px solid var(--wine);outline-offset:-4px;white-space:nowrap}
+.pn-atm b{font:inherit;font-variant-numeric:tabular-nums;color:var(--pink)}
+.pn-atm.is-met{background:var(--lime)}
+.pn-atm.is-due{background:var(--wine);color:var(--lime);animation:bump .9s infinite}
+.pn-atm.is-due b{color:var(--lime)}
+@media(max-width:700px){.pn-atm{display:none}}
+.atm{max-width:1120px;margin:0 auto 28px;background:var(--cream);color:var(--wine);border-radius:28px;padding:22px 26px 20px;outline:3px solid var(--wine);outline-offset:-9px;position:relative}
+.atm.is-met{background:#f3ffc9}
+.atm.is-due{background:#ffe3ea}
+.atm.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.atm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.atm-title{display:flex;align-items:center;gap:10px;font:900 24px/1 var(--display);font-variation-settings:var(--fvs);text-transform:uppercase}
+.atm-title span{font-size:13px;background:var(--wine);color:var(--lime);padding:5px 10px;border-radius:999px}
+.atm-due{font:900 16px/1 var(--display);font-variation-settings:var(--fvs);text-transform:uppercase;background:var(--pink);color:var(--lime);padding:9px 16px;border-radius:999px}
+.atm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 12px}
+.atm-grid>div{background:#fff;border-radius:16px;padding:10px 14px;outline:2px solid color-mix(in srgb,var(--wine) 25%,transparent);outline-offset:-3px}
+.atm-grid dt{font:700 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.atm-grid dd{margin:6px 0 0;font:900 30px/1 var(--display);font-variation-settings:var(--fvs);font-variant-numeric:tabular-nums}
+.atm-grid small{font-size:12px;opacity:.75}
+.atm-bar{position:relative;height:26px;border-radius:999px;background:#fff;outline:2px solid var(--wine);outline-offset:-2px;overflow:hidden}
+.atm-bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--pink);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.atm-bar span{position:absolute;inset:0;display:grid;place-items:center;font:900 13px/1 var(--display);mix-blend-mode:difference;color:#fff}
+.atm-msg{margin:12px 2px 10px;font:600 16px/1.4 var(--body)}
+.atm-msg.warn{color:#c2093b;font-weight:800}
+.atm-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.atm-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.atm-r .pill{padding:13px 24px;font-size:16px}
+.chip--phone{background:var(--lime);color:var(--wine)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.pull:disabled,.pill:disabled{cursor:not-allowed}
+@media(max-width:700px){.atm-grid{grid-template-columns:repeat(2,1fr)}.atm-r{margin-left:0;width:100%}}
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:120;background:color-mix(in srgb,var(--wine) 72%,transparent);display:grid;place-items:center;padding:18px;overflow:auto}
+.modal[hidden]{display:none}
+.mcard{width:min(560px,100%);background:var(--cream);color:var(--wine);border-radius:30px;padding:30px 30px 26px;outline:3px solid var(--pink);outline-offset:-10px;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+.mcard h2{font-size:44px;line-height:1;margin:6px 0 12px;color:var(--pink)}
+.mcard p{margin:0 0 12px;font:600 16px/1.5 var(--body)}
+.meyebrow{font:800 12px/1 var(--body)!important;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.mnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.mnums div{background:#fff;border-radius:14px;padding:10px 12px}
+.mnums span{display:block;font:700 11px/1 var(--body);text-transform:uppercase;opacity:.7}
+.mnums b{display:block;margin-top:6px;font:900 26px/1 var(--display);font-variation-settings:var(--fvs);font-variant-numeric:tabular-nums}
+.mwarn{color:#c2093b;font-weight:800!important}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mbtns .pill{padding:14px 26px;font-size:17px}
+.mnote{font-size:13px!important;opacity:.75}
+.cn{color:var(--pink);font-weight:900}
+.perks{display:grid;gap:8px;margin:12px 0}
+.perk{display:grid;grid-template-columns:44px 1fr;grid-template-areas:'i t' 'i d';column-gap:12px;text-align:left;background:#fff;border:0;border-radius:16px;padding:12px 14px;color:var(--wine);cursor:pointer;outline:2px solid color-mix(in srgb,var(--wine) 25%,transparent);outline-offset:-3px;font-family:var(--body)}
+.perk:hover,.perk:focus-visible{outline-color:var(--pink);background:#fff0f4}
+.perk .ibox{grid-area:i;align-self:center}
+.perk b{grid-area:t;font:900 17px/1.2 var(--display);font-variation-settings:var(--fvs)}
+.perk small{grid-area:d;font-size:13px;opacity:.8}
+.msum{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:10px 0 6px;font:600 15px/1.3 var(--body)}
+.msum dt{opacity:.75}.msum dd{margin:0;font-weight:900;text-align:right}
+.reset{background:none;border:0;padding:4px 0;color:inherit;opacity:.5;font:600 12px/1.3 var(--body);text-decoration:underline;cursor:pointer}
+.reset:hover{opacity:1}
+[hidden]{display:none!important}
+.mbtns .chip{white-space:nowrap}

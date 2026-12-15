@@ -81,3 +81,11 @@ git push -u origin main
 3. 소리·반짝이가 필요하면 `FX.burst(x, y, width)` 와 `FX.confetti()` 를 어디서든 호출.
 4. 자바스크립트는 `js/` 에 파일을 하나 만들고 `index.html` 맨 아래 `<script>` 에 추가.
 5. 토이 박스의 "Slot open" 알약을 새 섹션 링크(`<a class="bigpill ...">`)로 바꾸면 끝.
+
+
+## Cherry Bank (마감 · ATM)
+- 슬롯은 한 번 돌릴 때마다 코인이 들고, 코인이 모자라면 못 돌려. 피아노 · 가챠 · 미션으로 벌어와.
+- Due 5번, 마감 하나는 3라운드(슬롯 12번씩). ATM 에 목표 코인을 입금해야 넘어가고, 입금한 코인은 라운드마다 7% 이자가 붙어.
+- 목표를 일찍 채우면 Pay now 로 보너스, 못 채우고 마감이 끝나면 계정이 닫히고(New run) 결과가 나와.
+- 클리어하면 전화 보너스 3개 중 1개 선택(다음 마감을 넘기면 사라져). 전부 넘기면 Next loop 로 목표가 커져.
+- 규칙 숫자는 `js/game.js` 맨 위(TARGETS, ROUNDS, ROUND_SPINS, INTEREST, 배당 등)에서 고쳐. 저장 키는 `playground.game.v2`.

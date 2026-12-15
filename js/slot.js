@@ -79,13 +79,19 @@
   function say(html, cls) { msg.innerHTML = html; msg.className = 'slot-msg ' + (cls || ''); }
   function coinsTxt(n) { return '<span class="cn">+' + n + '</span>'; }
 
+  function blocked(why) {
+    Sfx.deny();
+    say({ coins: '코인이 모자라서 못 돌려. 피아노나 가챠에서 벌어와!', due: '마감 시간이야. 먼저 ATM 정산을 해줘.', over: '계정이 닫혔어. 새 판을 시작해줘.', won: '전부 갚았어! 다음 판을 시작해줘.' }[why] || '지금은 못 돌려.', 'is-near');
+  }
   function spin() {
     if (spinning) return;
-    var o = Game.odds(), free = Game.coins() < o.cost;
-    if (!free) Game.spend(o.cost);
+    var can = Game.canSpin();
+    if (!can.ok) { blocked(can.reason); return; }
+    var o = Game.odds();
+    Game.spend(o.cost);
     spinning = true; Game.stat('spins');
     result = pickResult(o);
-    say(free ? '코인이 부족해서 이번엔 공짜!' : '…');
+    say('…');
     reelsEl.classList.remove('win', 'jack');
     pull.disabled = true;
     lever.classList.add('pulled'); setTimeout(function () { lever.classList.remove('pulled'); }, 420);
@@ -102,13 +108,13 @@
   }
 
   function settle() {
-    spinning = false; pull.disabled = false;
+    spinning = false;
     var a = result[0], b = result[1], c = result[2];
     var cherries = result.filter(function (x) { return x === 0; }).length;
     var o = Game.odds();
     if (a === b && b === c) {
       var sym = SYMS[a], pay = Game.payout(sym), jack = sym === 'cherry';
-      streak++; Game.stat('wins'); if (jack) Game.stat('cherryWins');
+      streak++; Game.stat('wins'); if (jack) Game.stat('cherryWins'); Game.notePay(pay);
       reelsEl.classList.add(jack ? 'jack' : 'win');
       say((jack ? 'Cherry jackpot! ' : Game.NAME[sym] + ' triple! ') + coinsTxt(pay), 'is-win');
       Sfx.win(jack); Game.add(pay);
@@ -120,10 +126,11 @@
       if (cherries === 2) { say('Two cherries! ' + coinsTxt(o.tea), 'is-near'); Sfx.meh(); Game.add(o.tea); }
       else say(['Try again!', 'Once more?', 'Almost, maybe.', 'The cherries are shy.'][Game.getStat('spins') % 4]);
     }
+    Game.afterSpin();
     refresh();
     if (autoOn) setTimeout(function () {
       if (!autoOn) return;
-      if (Toy.active !== 'slot') { autoOn = false; refresh(); return; }
+      if (Toy.active !== 'slot' || !Game.canSpin().ok) { autoOn = false; refresh(); return; }
       spin();
     }, 900);
   }
@@ -142,8 +149,9 @@
     document.getElementById('menuCost').textContent = o.cost;
   }
   function refresh() {
-    var o = Game.odds(), free = Game.coins() < o.cost;
-    pull.innerHTML = 'Pull! <small>' + (free ? 'free' : '−' + o.cost) + '</small>';
+    var o = Game.odds(), can = Game.canSpin();
+    pull.disabled = spinning || !can.ok;
+    pull.innerHTML = can.ok ? 'Pull! <small>−' + o.cost + '</small>' : { coins: 'Need coins', due: 'Deadline!', over: 'Game over', won: 'Cleared!' }[can.reason];
     sSpins.textContent = Game.getStat('spins'); sWins.textContent = Game.getStat('wins'); sStreak.textContent = streak;
     autoBtn.hidden = !Game.lvl('auto');
     autoBtn.setAttribute('aria-pressed', String(autoOn)); autoBtn.textContent = autoOn ? 'Auto on' : 'Auto off';

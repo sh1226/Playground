@@ -59,7 +59,7 @@
   });
   giftBtn.addEventListener('click', function () { if (Game.claimGift()) FX.confetti(); });
   resetBtn.addEventListener('click', function () {
-    if (confirm('코인, 아이템, 미션 기록을 전부 지우고 처음부터 할까?')) { Game.reset(); }
+    if (confirm('코인, 아이템, 진행 중인 마감, 최고 기록까지 전부 지우고 처음부터 할까? 되돌릴 수 없어.')) { Game.reset(); }
   });
   render();
 })();
