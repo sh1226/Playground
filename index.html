@@ -97,7 +97,7 @@
         <div>
           <p class="eyebrow eyebrow--wine">toy no. 1</p>
           <h2 class="h-xl h-pink">Keyboard Piano</h2>
-          <p class="sec-sub"><em>play it like a real one.</em> 아랫줄은 흰 건반, 그 바로 윗줄은 검은 건반이야. 한글 입력 상태여도 소리 나.</p>
+          <p class="sec-sub"><em>play it like a real one.</em> 아랫줄은 흰 건반, 그 바로 윗줄은 검은 건반이야. 소리 12종, 녹음, 겹쳐 녹음까지. 한글 입력 상태여도 돼.</p>
         </div>
         <svg class="cherry ch2" aria-hidden="true"><use href="#i-cherry"/></svg>
       </div>
@@ -105,26 +105,34 @@
       <div class="panel">
         <div class="row">
           <div class="grp" role="group" aria-label="음색" id="voices"><span class="gl">Sound</span></div>
+        </div>
+        <div class="row">
           <div class="grp"><label class="gl" for="vol">Volume</label><input id="vol" type="range" min="0" max="100" value="70"></div>
+          <div class="grp"><label class="gl" for="rev">Reverb</label><input id="rev" type="range" min="0" max="100" value="25"></div>
+          <div class="grp"><button class="chip" id="pedal" aria-pressed="false" title="왼쪽 Shift 로도 고정/해제">Pedal</button></div>
         </div>
         <div class="row">
           <div class="grp" role="group" aria-label="따라치기 곡" id="songs"><span class="gl">Follow along</span></div>
           <div class="grp">
             <button class="chip" id="rec" aria-pressed="false">Rec</button>
-            <button class="chip" id="play">Play</button>
             <button class="chip" id="stop">Stop</button>
           </div>
         </div>
+        <div class="takes" id="takes" aria-label="녹음 목록"></div>
       </div>
 
-      <div class="scal screen" id="msg" aria-live="polite">Press any key!</div>
+      <div class="scal screen" id="screen">
+        <div id="msg" aria-live="polite">Press any key!</div>
+        <canvas id="roll" aria-hidden="true"></canvas>
+      </div>
 
       <div class="kbcard"><div class="kbscroll"><div class="kb" id="kb" role="application" aria-label="피아노 건반"></div></div></div>
 
       <ul class="legend">
         <li><b>아랫단</b> <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd>… 흰 건반 · <kbd>S</kbd><kbd>D</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>L</kbd><kbd>;</kbd> 검은 건반</li>
         <li><b>윗단</b> <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd>… 흰 건반 · <kbd>2</kbd><kbd>3</kbd><kbd>5</kbd><kbd>6</kbd><kbd>7</kbd><kbd>9</kbd><kbd>0</kbd><kbd>=</kbd> 검은 건반</li>
-        <li><kbd>Space</kbd> 서스테인 페달</li>
+        <li><kbd>Space</kbd> 누르는 동안 서스테인 · <kbd>왼쪽 Shift</kbd> 서스테인 고정/해제</li>
+        <li><b>녹음</b> Rec 을 누르면 표시 칸이 피아노 롤로 바뀌어. 끝나면 Save 로 이 브라우저에 저장, <b>Rec over</b> 는 저장한 녹음을 들으면서 그 위에 겹쳐 녹음해.</li>
       </ul>
     </div>
   </section>

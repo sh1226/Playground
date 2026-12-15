@@ -23,9 +23,16 @@ vercel.json       Vercel 설정
 | --- | --- | --- | --- |
 | 아랫단 | `Z X C V B N M , . /` | `S D` `G H J` `L ;` | C4 ~ E5 (Z가 맨 아래 도) |
 | 윗단 | `Q W E R T Y U I O P [ ]` | `2 3` `5 6 7` `9 0` `=` | C5 ~ G6 |
-| 스페이스 | | | 서스테인 페달 |
+| 스페이스 | | | 누르는 동안 서스테인 |
+| 왼쪽 Shift | | | 서스테인 고정/해제 (Pedal 칩으로도 가능) |
 
 두 단은 C5~E5 에서 겹쳐(양손용). `e.code` 로 받아서 한글 입력 상태에서도 똑같이 동작해. 배치를 바꾸려면 `js/piano.js` 위쪽의 `LOWER_*`, `UPPER_*` 만 고치면 돼.
+
+## 소리와 녹음
+
+- 음색 12종(Piano, E-Piano, Organ, Music box, Marimba, Harp, Strings, Brass, Flute, Synth, 8-bit, Bell) + 리버브 슬라이더. 음색은 `js/piano.js` 의 `noteOn()` 안에 하나씩 들어 있어서 `else if (v === '이름')` 블록과 `VOICES` 배열 한 줄만 추가하면 늘어나.
+- **Rec** 을 누르면 표시 칸이 피아노 롤로 바뀌고, 끝나면 목록에 테이크가 쌓여. **Save** 를 눌러야 저장돼. 저장 위치는 이 브라우저의 `localStorage` (키 `playground.takes.v1`)라서 기기와 브라우저마다 따로야.
+- **Rec over**: 저장한 테이크를 3-2-1 카운트 뒤에 틀면서 그 위에 겹쳐 녹음해. 결과는 새 테이크가 되고 층(layer)마다 롤 색이 달라. 이름은 눌러서 바꿀 수 있어.
 
 ## 로컬에서 보기
 
