@@ -8,7 +8,7 @@
   var sws = Array.prototype.slice.call(box.querySelectorAll('.sw'));
   var rarityEl = document.getElementById('rarity'), nameEl = document.getElementById('gname');
   var rollBtn = document.getElementById('gRoll'), favsEl = document.getElementById('favs');
-  var toastEl = document.getElementById('toast'), toastT = 0;
+  var toastEl = document.getElementById('toast'), toastT = 0, bonusEl = document.getElementById('gbonus');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var BRAND = ['#f0127f', '#e5ef7b', '#ffc7de', '#4d6b1b', '#5a0d2b'];
@@ -100,7 +100,11 @@
       });
       rarityEl.textContent = tier.label; rarityEl.className = 'rarity r-' + tier.id;
       nameEl.textContent = pick(ADJ) + ' ' + pick(NOUN);
+      Game.stat('rolls'); bonusEl.textContent = ''; bonusEl.classList.remove('on');
       if (tier.id === 'super' || tier.id === 'legend') {
+        Game.stat('rare');
+        var bn = Game.gachaBonus(tier.id);
+        bonusEl.textContent = bn.coins ? 'Bonus +' + bn.coins + ' coins!' : '보너스 충전 중…'; bonusEl.classList.add('on');
         Sfx.rare();
         var r = rarityEl.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 22);
         if (tier.id === 'legend') setTimeout(FX.confetti, 150);
@@ -177,6 +181,8 @@
   renderFavs(); syncFav();
 
   addEventListener('keyup', function (e) { if (e.code === 'Space' && window.Toy && Toy.active === 'gacha') e.preventDefault(); });
+  window.Palette = { get: function () { return cols.slice(); } };
+
   addEventListener('keydown', function (e) {
     if (e.code !== 'Space' || !window.Toy || Toy.active !== 'gacha') return;
     var t = e.target; if (t && (t.isContentEditable || t.tagName === 'TEXTAREA' || t.tagName === 'INPUT')) return;

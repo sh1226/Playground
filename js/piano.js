@@ -82,7 +82,7 @@
     }
     if (ctx.state === 'suspended') ctx.resume();
   }
-  function setReverb() { if (wet) { wet.gain.value = reverb * 1.1; dry.gain.value = 1 - reverb * 0.35; } }
+  function setReverb() { if (wet) { var t = ctx.currentTime; wet.gain.setTargetAtTime(reverb * 1.1, t, 0.04); dry.gain.setTargetAtTime(1 - reverb * 0.35, t, 0.04); } }
 
   // src: 'u' = 내가 누른 것, 'p' = 재생되는 녹음. 같은 음이라도 따로 울린다.
   function noteOn(n, src, vname) {
@@ -169,7 +169,7 @@
   var screenEl = document.getElementById('screen'), msg = document.getElementById('msg');
   var rc = document.getElementById('roll'), rcx = rc.getContext('2d');
   var down = {}, pc = {}; // down: 내가 누르는 키, pc: 재생 중인 음 개수
-  var guided = null, gi = 0, miss = 0, hits = 0, pianoVisible = true;
+  var guided = null, guidedName = '', gi = 0, miss = 0, hits = 0, pianoVisible = true;
   var recOn = false, counting = false, recStart = 0, cur = [], liveOpen = {}, layerLive = 0, backingRef = null;
   var playing = null, ptimers = [], ctimers = [], progRaf = 0;
   var rollMode = 'off', reviewRef = null, rollRaf = 0;
@@ -383,7 +383,7 @@
 
   /* ───────────── 키보드/포인터 입력 ───────────── */
   var pedalChip = document.getElementById('pedal');
-  function pedalUI() { var on = pedalOn(); pedalChip.setAttribute('aria-pressed', on); pedalChip.textContent = pedalLatch ? 'Pedal locked' : on ? 'Pedal on' : 'Pedal'; }
+  function pedalUI() { var on = pedalOn(); pedalChip.setAttribute('aria-pressed', on); pedalChip.textContent = pedalLatch ? 'Pedal locked' : on ? 'Pedal on' : 'Pedal'; pedalChip.classList.toggle('latched', pedalLatch); }
   function setLatch(on) { pedalLatch = on; pedalUI(); releasePending(); }
   pedalChip.addEventListener('click', function () { setLatch(!pedalLatch); pedalChip.blur(); });
 
@@ -391,7 +391,7 @@
     var t = e.target;
     return t && (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox'));
   }
-  function yields() { return window.Toy && (Toy.active === 'slot' || Toy.active === 'gacha'); }
+  function yields() { return window.Toy && (Toy.active === 'slot' || Toy.active === 'gacha' || Toy.active === 'layout'); }
   addEventListener('keydown', function (e) {
     if (typing(e)) return;
     if (e.code === 'Space') { if (pianoVisible && !yields()) { e.preventDefault(); if (!e.repeat) { pedalHold = true; pedalUI(); } } return; }
@@ -447,7 +447,7 @@
   function setSongButtons(a) { Array.prototype.forEach.call(sbox.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === a); }); }
   function endGuided() { guided = null; setSongButtons(null); showNext(); }
   function startSong(arr, btn) {
-    stopEverything(); leaveRoll(); guided = arr; gi = 0; miss = 0; setSongButtons(arr ? btn : null);
+    stopEverything(); leaveRoll(); guided = arr; guidedName = btn ? btn.textContent : ''; gi = 0; miss = 0; setSongButtons(arr ? btn : null);
     if (!arr) setMsg('Play freely!');
     showNext();
   }
@@ -455,8 +455,12 @@
     if (n === guided[gi]) {
       gi++;
       if (gi >= guided.length) {
+        var nm = guidedName, len = guided.length, perfect = miss === 0;
         endGuided();
-        setMsg('Bravo!<small>틀린 횟수 ' + miss + '번. 곡을 다시 누르면 한 번 더.</small>');
+        if (perfect && window.Game) {
+          var rw = Game.songReward(nm, len);
+          setMsg('Perfect!<small>한 번도 안 틀렸어. +' + rw.coins + ' coins' + (rw.first ? ' (첫 클리어 2배)' : '') + '</small>');
+        } else setMsg('Bravo!<small>틀린 횟수 ' + miss + '번. 안 틀리고 치면 코인을 줘.</small>');
         if (window.FX) FX.confetti();
         return;
       }
@@ -466,7 +470,7 @@
     showNext();
   }
   SONGS.forEach(function (s) {
-    var b = document.createElement('button'); b.className = 'chip'; b.textContent = s[0]; b.setAttribute('aria-pressed', false);
+    var b = document.createElement('button'); b.className = 'chip chip--song'; b.textContent = s[0]; b.setAttribute('aria-pressed', false);
     b.addEventListener('click', function () { if (b.getAttribute('aria-pressed') === 'true') startSong(null, b); else startSong(s[1], b); b.blur(); });
     sbox.appendChild(b);
   });

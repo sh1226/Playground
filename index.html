@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playground!</title>
-<meta name="claude:search" content="Playground! 는 재미만을 위한 장난감 모음 웹사이트. 컴퓨터 자판으로 치는 키보드 피아노, 체리 슬롯머신, 색을 뽑는 팔레트 가챠가 있다. 진한 핫핑크, 라임, 연분홍 줄무늬, 체리와 체커 무늬, 스캘럽 테두리가 있는 키치한 레트로 팝 디자인.">
+<meta name="claude:search" content="Playground! 는 재미만을 위한 장난감 모음 웹사이트. 컴퓨터 자판으로 치는 키보드 피아노, 체리 슬롯머신, 색을 뽑는 팔레트 가챠, 코인 상점, 포스터 레이아웃 셔플이 있고 코인으로 전부 이어져 있다. 진한 핫핑크, 라임, 연분홍 줄무늬, 체리와 체커 무늬, 스캘럽 테두리가 있는 키치한 레트로 팝 디자인.">
 <meta name="description" content="Playground! 컴퓨터 자판으로 치는 피아노부터 시작하는 장난감 놀이터.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,10 @@
   <symbol id="i-heart" viewBox="0 0 100 100"><path d="M50 88C14 62 6 40 18 24C28 12 44 16 50 30C56 16 72 12 82 24C94 40 86 62 50 88Z" fill="#ff3ea1" stroke="#5a0d2b" stroke-width="6" stroke-linejoin="round"/></symbol>
   <symbol id="i-seven" viewBox="0 0 100 100"><path d="M24 18H78L46 86" fill="none" stroke="#5a0d2b" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 18H78L46 86" fill="none" stroke="#f0127f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-lime" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#4d6b1b"/><circle cx="50" cy="50" r="35" fill="#e5ef7b"/><g stroke="#4d6b1b" stroke-width="4" stroke-linecap="round"><path d="M50 50V18M50 50L77 34M50 50L77 66M50 50V82M50 50L23 66M50 50L23 34"/></g><circle cx="50" cy="50" r="6" fill="#4d6b1b"/></symbol>
+  <symbol id="i-clover" viewBox="0 0 100 100"><g fill="#4d6b1b" stroke="#5a0d2b" stroke-width="4"><circle cx="35" cy="34" r="20"/><circle cx="65" cy="34" r="20"/><circle cx="35" cy="62" r="20"/><circle cx="65" cy="62" r="20"/></g><circle cx="50" cy="48" r="9" fill="#e5ef7b"/><path d="M52 66C54 78 60 86 70 92" stroke="#5a0d2b" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#e5ef7b" stroke="#5a0d2b" stroke-width="6"/><circle cx="50" cy="50" r="32" fill="none" stroke="#4d6b1b" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/><path d="M50 24C52 42 58 48 76 50C58 52 52 58 50 76C48 58 42 52 24 50C42 48 48 42 50 24Z" fill="#f0127f"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 100 100"><path d="M8 28H92V43a7 7 0 0 0 0 14V72H8V57a7 7 0 0 0 0-14Z" fill="#ff3ea1" stroke="#5a0d2b" stroke-width="5" stroke-linejoin="round"/><path d="M66 32V68" stroke="#5a0d2b" stroke-width="4" stroke-dasharray="5 6"/><circle cx="34" cy="50" r="9" fill="#e5ef7b" stroke="#5a0d2b" stroke-width="3"/></symbol>
+  <symbol id="i-note" viewBox="0 0 100 100"><path d="M40 74V22L84 12V62" fill="none" stroke="#5a0d2b" stroke-width="7" stroke-linejoin="round"/><circle cx="28" cy="76" r="13" fill="#f0127f" stroke="#5a0d2b" stroke-width="5"/><circle cx="72" cy="64" r="13" fill="#f0127f" stroke="#5a0d2b" stroke-width="5"/></symbol>
   <symbol id="i-cherry" viewBox="0 0 80 90">
     <path d="M22 54C24 34 34 18 46 8M58 58C56 38 50 22 46 8" fill="none" stroke="#4d6b1b" stroke-width="4" stroke-linecap="round"/>
     <path d="M46 8C56-2 70 2 74 12C62 18 52 16 46 8Z" fill="#6f9a22"/>
@@ -35,9 +39,10 @@
     <nav class="pn-links" aria-label="섹션">
       <a href="#toybox">Toy box</a>
       <a href="#piano">Piano</a>
+      <a href="#shop">Shop</a>
       <a href="#about">About</a>
     </nav>
-    <a class="pn-cta" href="#piano">Play</a>
+    <a class="pn-cta coin" id="coinPill" href="#shop" aria-label="내 코인, 상점으로 가기"><svg class="coin-ico" aria-hidden="true"><use href="#i-coin"/></svg><b id="coinNum">40</b></a>
   </div>
 </header>
 
@@ -90,6 +95,8 @@
         <a class="bigpill bp1" href="#piano"><span>01</span>Keyboard Piano</a>
         <a class="bigpill bp2" href="#slot"><span>02</span>Cherry Slot</a>
         <a class="bigpill bp3" href="#gacha"><span>03</span>Palette Gacha</a>
+        <a class="bigpill bp4" href="#shop"><span>$</span>Coin Shop</a>
+        <a class="bigpill bp5" href="#layout"><span>04</span>Layout Shuffle</a>
       </div>
     </div>
   </section>
@@ -107,19 +114,26 @@
       </div>
 
       <div class="panel">
-        <div class="row">
-          <div class="grp" role="group" aria-label="음색" id="voices"><span class="gl">Sound</span></div>
+        <div class="prow">
+          <span class="gl">Sound</span>
+          <div class="vgrid" role="group" aria-label="음색" id="voices"></div>
         </div>
-        <div class="row">
-          <div class="grp"><label class="gl" for="vol">Volume</label><input id="vol" type="range" min="0" max="100" value="70"></div>
-          <div class="grp"><label class="gl" for="rev">Reverb</label><input id="rev" type="range" min="0" max="100" value="25"></div>
-          <div class="grp"><button class="chip" id="pedal" aria-pressed="false" title="왼쪽 Shift 로도 고정/해제">Pedal</button></div>
-        </div>
-        <div class="row">
-          <div class="grp" role="group" aria-label="따라치기 곡" id="songs"><span class="gl">Follow along</span></div>
+        <div class="prow prow--ctl">
           <div class="grp">
-            <button class="chip" id="rec" aria-pressed="false">Rec</button>
-            <button class="chip" id="stop">Stop</button>
+            <span class="gl gl--col"><label for="vol">Volume</label></span><input id="vol" type="range" min="0" max="100" value="70">
+            <span class="gl gl--rev"><label for="rev">Reverb</label></span><input id="rev" type="range" min="0" max="100" value="25">
+          </div>
+          <button class="chip chip--pedal" id="pedal" aria-pressed="false" title="왼쪽 Shift 로도 고정/해제">Pedal</button>
+        </div>
+        <div class="prow prow--ctl">
+          <div class="grp">
+            <span class="gl gl--col">Follow along</span>
+            <div class="grp" role="group" aria-label="따라치기 곡" id="songs"></div>
+            <span class="hint hint--dark">안 틀리고 끝까지 치면 코인!</span>
+          </div>
+          <div class="grp">
+            <button class="chip chip--rec" id="rec" aria-pressed="false">Rec</button>
+            <button class="chip chip--stop" id="stop">Stop</button>
           </div>
         </div>
         <div class="takes" id="takes" aria-label="녹음 목록"></div>
@@ -148,12 +162,20 @@
         <div>
           <p class="eyebrow eyebrow--wine">toy no. 2</p>
           <h2 class="h-xl h-pink">Cherry Slot</h2>
-          <p class="sec-sub"><em>three cherries, one wish.</em> 스페이스를 누르거나 레버를 당겨봐. 가운데 줄에 세 개가 똑같이 서면 터져.</p>
+          <p class="sec-sub"><em>three cherries, one wish.</em> 스페이스를 누르거나 레버를 당겨봐. 가운데 줄에 세 개가 똑같이 서면 코인이 터져. 왼쪽 메뉴판에서 심볼별 코인을 확인해.</p>
         </div>
         <svg class="cherry ch2" aria-hidden="true"><use href="#i-cherry"/></svg>
       </div>
 
       <div class="slotwrap">
+        <aside class="menu" aria-label="슬롯 메뉴판">
+          <div class="menu-head">Menu</div>
+          <div class="menu-cols" aria-hidden="true"><span></span><span>Symbol</span><span>Triple</span><span>Pick</span></div>
+          <ul class="menu-list" id="menuList"></ul>
+          <p class="menu-foot">체리 2개 <b><span id="menuTea">2</span> coins</b></p>
+          <p class="menu-foot">잭팟 확률 <b id="menuJp">12%</b></p>
+          <p class="menu-foot">한 번 돌리는 값 <b><span id="menuCost">4</span> coins</b></p>
+        </aside>
         <div class="machine">
           <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="plate" aria-hidden="true">Cherry!</div>
@@ -167,6 +189,7 @@
           <div class="slot-ctl">
             <button class="pill" id="pull">Pull!</button>
             <span class="hint"><kbd>Space</kbd> 로도 돌아가</span>
+            <button class="chip" id="auto" aria-pressed="false" hidden>Auto off</button>
             <button class="chip" data-sfx aria-pressed="true">Sound on</button>
           </div>
           <p class="slot-stats">Spins <b id="sSpins">0</b> · Wins <b id="sWins">0</b> · Streak <b id="sStreak">0</b></p>
@@ -183,12 +206,12 @@
         <div>
           <p class="eyebrow">toy no. 3</p>
           <h2 class="h-xl">Palette Gacha</h2>
-          <p class="sec-sub"><em>one roll, five colors.</em> 뽑기 한 번에 다섯 색이 나와. 마음에 드는 색은 Lock 해두고 나머지만 다시 뽑아봐. 색을 누르면 HEX 가 복사돼.</p>
+          <p class="sec-sub"><em>one roll, five colors.</em> 뽑기 한 번에 다섯 색이 나와. 마음에 드는 색은 Lock 해두고 나머지만 다시 뽑아봐. 색을 누르면 HEX 가 복사돼. Super rare 나 Legend 가 뜨면 보너스 코인도 줘.</p>
         </div>
       </div>
 
       <div class="gpanel">
-        <div class="gtop"><span class="rarity r-saved" id="rarity">Starter</span><span class="gname" id="gname">Playground!</span></div>
+        <div class="gtop"><span class="rarity r-saved" id="rarity">Starter</span><span class="gname" id="gname">Playground!</span><span class="gbonus" id="gbonus" aria-live="polite"></span></div>
         <div class="swatches" id="swatches">
           <div class="sw"><button class="swc"><span class="hex"></span></button><button class="lock" aria-pressed="false">Lock</button></div>
           <div class="sw"><button class="swc"><span class="hex"></span></button><button class="lock" aria-pressed="false">Lock</button></div>
@@ -211,6 +234,68 @@
     </div>
   </section>
 
+  <!-- ───────── Shop ───────── -->
+  <section class="wavy shop-sec" id="shop" style="--band:var(--lime)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow eyebrow--wine">the shop</p>
+          <h2 class="h-xl h-pink">Coin Shop</h2>
+          <p class="sec-sub"><em>spend it all.</em> 슬롯, 가챠, 피아노에서 번 코인으로 확률을 사. 잭팟을 올리고, 싼 심볼은 줄이고, 체리를 노려봐.</p>
+        </div>
+        <svg class="coinbig" aria-hidden="true"><use href="#i-coin"/></svg>
+      </div>
+      <div class="shopgrid">
+        <div class="shopmain">
+          <div class="balance"><span class="gl">Balance</span><svg class="coin-ico" aria-hidden="true"><use href="#i-coin"/></svg><b id="shopBal">0</b><button class="pill" id="gift">Daily gift +25</button></div>
+          <div class="items" id="items"></div>
+        </div>
+        <aside class="shopside">
+          <section class="scard"><h3>Earn coins</h3>
+            <ul class="earn">
+              <li><b>Cherry Slot</b><span>잭팟이 터지면 그 심볼의 코인. 체리 세 개가 제일 커.</span></li>
+              <li><b>Palette Gacha</b><span>Super rare +15, Legend +60 보너스.</span></li>
+              <li><b>Keyboard Piano</b><span>따라치기를 한 번도 안 틀리고 끝내기. 처음 클리어는 두 배.</span></li>
+            </ul>
+          </section>
+          <section class="scard"><h3>Missions</h3><ul class="missions" id="missions"></ul></section>
+          <section class="scard"><h3>Your odds</h3><div id="oddsBox"></div></section>
+          <button class="chip" id="resetGame">Reset save</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Toy 04 : Layout Shuffle ───────── -->
+  <section class="wavy layout-sec" id="layout" style="--band:var(--blush)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow eyebrow--wine">toy no. 4</p>
+          <h2 class="h-xl h-pink">Layout Shuffle</h2>
+          <p class="sec-sub"><em>throw blocks, get a poster.</em> 제목, 이미지, 캡션 블록을 던지면 랜덤 그리드에 앉혀줘. 마음에 드는 블록은 잠그고 나머지만 다시 섞어봐. 포스터 구도가 막힐 때 써봐.</p>
+        </div>
+      </div>
+      <div class="lay">
+        <div class="lay-stage scal"><canvas id="poster" width="960" height="1280" aria-label="랜덤 레이아웃 포스터"></canvas></div>
+        <div class="lay-side">
+          <div class="lay-add"><span class="gl">Throw in</span>
+            <button class="chip" data-add="title">+ Title</button><button class="chip" data-add="image">+ Image</button><button class="chip" data-add="caption">+ Caption</button>
+          </div>
+          <ul class="blocks" id="blocks" aria-label="블록 목록"></ul>
+          <div class="lay-ctl"><button class="pill" id="shuffle">Shuffle!</button><span class="hint hint--dark"><kbd>Space</kbd> 로도 섞여</span></div>
+          <div class="lay-ctl2">
+            <button class="chip" id="layPal" aria-pressed="false" title="가챠에서 뽑은 팔레트로 칠하기">Colors: Brand</button>
+            <button class="chip" id="layGrid" aria-pressed="false">Grid</button>
+            <button class="chip" id="layPng">Save PNG</button>
+            <button class="chip" id="layClear">Clear</button>
+          </div>
+          <p class="hint hint--dark" id="layHint"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ───────── About ───────── -->
   <section class="about" id="about">
     <div class="wrap about-in">
@@ -220,17 +305,17 @@
       <div class="about-copy">
         <h2 class="h-lg">Hi, this is <span>Playground!</span></h2>
         <p class="it">the fun behind the keys.</p>
-        <p>재미가 목적인 놀이터야. 장난감이 하나씩 늘어나는 중이고, 지금은 키보드 피아노, 체리 슬롯, 팔레트 뽑기 셋. 다음 장난감은 계속 토이 박스에 들어올 거야.</p>
+        <p>재미가 목적인 놀이터야. 장난감이 하나씩 늘어나는 중이고, 지금은 키보드 피아노, 체리 슬롯, 팔레트 뽑기, 코인 상점, 레이아웃 셔플. 다음 장난감은 계속 토이 박스에 들어올 거야.</p>
         <a class="pill" href="#toybox">Back to toy box</a>
       </div>
     </div>
   </section>
 
   <!-- ───────── 섹션 템플릿 (복사해서 새 장난감 추가) ─────────
-  <section class="wavy" id="toy-04" style="--band:var(--blush)">
+  <section class="wavy" id="toy-05" style="--band:var(--blush)">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow eyebrow--wine">toy no. 4</p><h2 class="h-xl h-pink">제목</h2><p class="sec-sub">한 줄 설명</p></div>
+        <div><p class="eyebrow eyebrow--wine">toy no. 5</p><h2 class="h-xl h-pink">제목</h2><p class="sec-sub">한 줄 설명</p></div>
       </div>
       ...여기에 장난감...
     </div>
@@ -246,7 +331,7 @@
   <div class="wrap foot-in">
     <button class="bigmark" id="bigplay" aria-label="색종이 터뜨리기"><span>Play</span><span>ground!</span></button>
     <nav class="foot-links" aria-label="푸터">
-      <a href="#top">Home</a><a href="#toybox">Toy box</a><a href="#piano">Piano</a><a href="#slot">Slot</a><a href="#gacha">Gacha</a><a href="#about">About</a>
+      <a href="#top">Home</a><a href="#toybox">Toy box</a><a href="#piano">Piano</a><a href="#slot">Slot</a><a href="#gacha">Gacha</a><a href="#shop">Shop</a><a href="#layout">Layout</a><a href="#about">About</a>
     </nav>
     <p class="copy">© 2026 Playground! · keys on, worries off.</p>
   </div>
@@ -254,9 +339,12 @@
 
 <script src="js/fx.js"></script>
 <script src="js/sfx.js"></script>
+<script src="js/game.js"></script>
 <script src="js/piano.js"></script>
 <script src="js/slot.js"></script>
 <script src="js/gacha.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/layout.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -36,6 +36,13 @@
   S.pop = function () { tone(520, 0.09, 'sine', 0.12, 0, 980); };
   S.rare = function () { [N.G5, N.C6, N.E6].forEach(function (f, i) { tone(f, 0.25, 'triangle', 0.1, i * 0.07); }); };
   S.copy = function () { tone(N.A5, 0.1, 'sine', 0.1); tone(N.D6, 0.16, 'sine', 0.1, 0.07); };
+  S.coin = function (n) {
+    if (n < 0) { tone(440, 0.12, 'triangle', 0.06, 0, 300); return; }
+    tone(N.E6, 0.09, 'square', 0.035); tone(N.G6, 0.16, 'square', 0.035, 0.07);
+    if (n >= 50) tone(N.C6 * 2, 0.25, 'triangle', 0.05, 0.15);
+  };
+  S.buy = function () { tone(N.G5, 0.08, 'triangle', 0.1); tone(N.C6, 0.1, 'triangle', 0.1, 0.07); tone(N.E6, 0.2, 'triangle', 0.1, 0.14); };
+  S.deny = function () { tone(180, 0.18, 'sawtooth', 0.06, 0, 120); };
   S.lock = function (on) { tone(on ? 700 : 500, 0.07, 'square', 0.04, 0, on ? 900 : 380); };
 
   // 소리 켜기/끄기 칩: data-sfx 가 달린 버튼은 전부 같이 움직인다
