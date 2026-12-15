@@ -391,16 +391,17 @@
     var t = e.target;
     return t && (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox'));
   }
+  function yields() { return window.Toy && (Toy.active === 'slot' || Toy.active === 'gacha'); }
   addEventListener('keydown', function (e) {
     if (typing(e)) return;
-    if (e.code === 'Space') { if (pianoVisible) { e.preventDefault(); if (!e.repeat) { pedalHold = true; pedalUI(); } } return; }
+    if (e.code === 'Space') { if (pianoVisible && !yields()) { e.preventDefault(); if (!e.repeat) { pedalHold = true; pedalUI(); } } return; }
     if (e.code === 'ShiftLeft') { if (pianoVisible && !e.repeat) setLatch(!pedalLatch); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var n = KEYMAP[e.code]; if (n === undefined) return;
     e.preventDefault(); if (e.repeat) return; press(n);
   });
   addEventListener('keyup', function (e) {
-    if (e.code === 'Space') { if (pianoVisible) e.preventDefault(); pedalHold = false; pedalUI(); releasePending(); return; }
+    if (e.code === 'Space') { if (pianoVisible && !yields()) e.preventDefault(); pedalHold = false; pedalUI(); releasePending(); return; }
     var n = KEYMAP[e.code]; if (n !== undefined) lift(n);
   });
   addEventListener('blur', function () { pedalHold = false; pedalUI(); releasePending(); Object.keys(down).forEach(function (k) { lift(+k); }); });

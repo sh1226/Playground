@@ -34,6 +34,14 @@ vercel.json       Vercel 설정
 - **Rec** 을 누르면 표시 칸이 피아노 롤로 바뀌고, 끝나면 목록에 테이크가 쌓여. **Save** 를 눌러야 저장돼. 저장 위치는 이 브라우저의 `localStorage` (키 `playground.takes.v1`)라서 기기와 브라우저마다 따로야.
 - **Rec over**: 저장한 테이크를 3-2-1 카운트 뒤에 틀면서 그 위에 겹쳐 녹음해. 결과는 새 테이크가 되고 층(layer)마다 롤 색이 달라. 이름은 눌러서 바꿀 수 있어.
 
+## 장난감 03개
+
+- **01 Keyboard Piano** `js/piano.js`
+- **02 Cherry Slot** `js/slot.js` : 스페이스 / Pull / 레버. 가운데 줄 결과를 먼저 정하고 그 칸에 멈추게 해서, 대략 5번에 1번은 맞아. 확률은 `pickResult()` 의 `0.2` 만 고치면 돼.
+- **03 Palette Gacha** `js/gacha.js` : Roll 한 번에 5색. 등급(Common / Rare / Super rare / Legend)마다 색 만드는 방식이 달라. Lock 한 색은 유지하고 그 색의 색상(hue)을 기준으로 나머지를 뽑아. 색을 누르면 HEX, Copy all, Copy CSS. Save 한 팔레트는 `localStorage` 키 `playground.palettes.v1` 에 저장돼.
+- `js/sfx.js` : 슬롯과 가챠가 같이 쓰는 효과음(`Sfx`). `data-sfx` 가 달린 버튼은 전부 같이 켜지고 꺼져.
+- 스페이스 주인: 화면 가운데 줄에 걸친 섹션이 정해(`Toy.active`, `js/main.js`). 피아노 / 슬롯 / 가챠가 스페이스를 나눠 써도 안 겹쳐.
+
 ## 로컬에서 보기
 
 ```bash

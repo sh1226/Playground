@@ -17,6 +17,15 @@
     pads.forEach(function (p) { if (+p.dataset.m === e.detail.midi) p.classList.toggle('pop', e.detail.on); });
   });
 
+  // 화면 가운데 줄에 걸친 섹션이 지금 '켜진' 장난감. 스페이스를 누가 쓸지 정한다
+  window.Toy = { active: 'top' };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) Toy.active = e.target.id; });
+    }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+    Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (s) { io.observe(s); });
+  }
+
   // 스티커를 누르면 색종이
   ['badge', 'bigplay'].forEach(function (id) {
     var el = document.getElementById(id);

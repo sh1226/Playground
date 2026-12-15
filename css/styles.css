@@ -189,3 +189,86 @@ kbd{font:800 13px/1 var(--body);background:var(--cream);color:var(--wine);border
 .empty{font-size:14px;opacity:.75;margin:0}
 .w.ghost{background:linear-gradient(#f6ffa8,var(--lime))}
 .b.ghost{background:linear-gradient(#a9c43a,var(--olive))}
+
+/* ───────── Toy 02 : Cherry Slot ───────── */
+.slot-sec,.gacha-sec{padding:76px 0 100px}
+.slotwrap{--cell:clamp(78px,15vw,118px);display:flex;justify-content:center;align-items:flex-start;gap:18px}
+.machine{position:relative;width:min(560px,100%);background:var(--pink);border-radius:46px;padding:20px 26px 24px;outline:2px solid color-mix(in srgb,var(--lime) 55%,transparent);outline-offset:-11px;box-shadow:0 10px 0 var(--wine)}
+.lights{display:flex;justify-content:space-between;padding:0 14px;margin-top:4px}
+.lights i{width:12px;height:12px;border-radius:50%;background:var(--lime);animation:blink 1s steps(1) infinite}
+.lights i:nth-child(even){background:var(--cream);animation-delay:.5s}
+@keyframes blink{50%{background:var(--wine);opacity:.55}}
+.plate{display:block;text-align:center;font:italic 900 clamp(34px,5.4vw,50px)/1 var(--display);font-variation-settings:var(--fvs);color:var(--lime);margin:14px 0 16px;text-shadow:3px 3px 0 var(--wine)}
+.window{--r:14px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:var(--wine)}
+.reel{position:relative;overflow:hidden;height:calc(var(--cell)*3);background:var(--cream);border-radius:14px;transition:transform .12s,background .2s}
+.reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--cream) 0,rgba(255,251,233,.15) 30%,rgba(255,251,233,0) 36%,rgba(255,251,233,0) 64%,rgba(255,251,233,.15) 70%,var(--cream) 100%)}
+.reel.thunk{transform:translateY(4px)}
+.strip{will-change:transform}
+.cell{height:var(--cell);display:grid;place-items:center}
+.sym{display:block;width:calc(var(--cell)*.74);height:calc(var(--cell)*.74)}
+.payline{position:absolute;left:5px;right:5px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--pink-hi);opacity:.75;pointer-events:none;z-index:2}
+.window.win .reel,.window.jack .reel{animation:flash .45s 3}
+.window.jack .reel{animation-duration:.3s;animation-iteration-count:7}
+@keyframes flash{50%{background:var(--lime)}}
+.slot-msg{min-height:1.3em;text-align:center;margin:20px 0 14px;font:900 clamp(20px,3vw,27px)/1.2 var(--display);font-variation-settings:var(--fvs);color:var(--cream)}
+.slot-msg.is-win{color:var(--lime);animation:msgpop .5s both}
+.slot-msg.is-near{color:var(--blush)}
+@keyframes msgpop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.slot-ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:center}
+.slot-ctl .pill{--bg:var(--lime);--fg:var(--pink)}
+.pill:disabled{opacity:.65;cursor:default;transform:none}
+.hint{font-size:14px;font-weight:600;color:var(--blush)}
+.gpanel .hint{color:var(--wine);opacity:.8}
+.slot-stats{text-align:center;margin-top:16px;font-size:14px;font-weight:700;color:var(--blush)}
+.slot-stats b{color:var(--lime);font-weight:800}
+.lever{position:relative;flex:none;width:64px;height:190px;margin-top:70px;background:none;border:0;padding:0;cursor:pointer}
+.lever .rod{position:absolute;left:50%;bottom:0;width:14px;height:130px;margin-left:-7px;border-radius:7px;background:var(--wine);transform-origin:50% 100%;transition:transform .2s}
+.lever .ball{position:absolute;left:50%;top:6px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--pink-hi);outline:3px solid var(--wine);z-index:1;transition:transform .2s}
+.lever:hover .ball{background:var(--pink)}
+.lever.pulled .ball{transform:translateY(86px)}
+.lever.pulled .rod{transform:scaleY(.38)}
+@media (max-width:860px){.lever{display:none}.machine{padding-inline:16px}}
+
+/* ───────── Toy 03 : Palette Gacha ───────── */
+.gacha-sec .h-xl{color:var(--lime)}
+.gacha-sec .eyebrow{color:var(--blush)}
+.gacha-sec .sec-sub{color:var(--cream)}
+.gacha-sec .sec-sub em{color:var(--lime)}
+.gpanel{background:var(--cream);border-radius:38px;padding:22px 22px 24px;display:grid;gap:18px}
+.gtop{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.rarity{font:800 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;background:var(--blush);color:var(--wine)}
+.r-rare{background:var(--lime);color:var(--olive)}
+.r-super{background:var(--pink);color:var(--lime)}
+.r-legend{background:linear-gradient(90deg,var(--pink-hi),#ff7a45,var(--lime));color:var(--wine)}
+.r-saved{background:var(--wine);color:var(--blush)}
+.gname{font:italic 900 clamp(24px,3.4vw,36px)/1 var(--display);font-variation-settings:var(--fvs);color:var(--pink)}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sw{min-width:0;--c:#f0127f;--ink:#fffbe9;position:relative;color:var(--ink)}
+.swc{display:flex;align-items:flex-end;justify-content:center;width:100%;height:clamp(220px,28vw,300px);padding:0 0 78px;border:0;border-radius:999px;background:var(--c);color:var(--ink);cursor:pointer;font:800 clamp(13px,1.5vw,16px)/1 var(--body);letter-spacing:.06em;box-shadow:inset 0 0 0 1px rgba(90,13,43,.12);transition:transform .15s}
+.swc:hover{transform:translateY(-5px)}
+.swc:active{transform:scale(.97)}
+.lock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);min-width:84px;padding:9px 14px;border-radius:999px;border:2px solid currentColor;background:transparent;color:var(--ink);font:800 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.sw.is-locked .lock{background:var(--ink);color:var(--c)}
+.sw.shake .swc{animation:jig .12s infinite alternate}
+@keyframes jig{from{transform:translateY(-3px) rotate(-.6deg)}to{transform:translateY(3px) rotate(.6deg)}}
+.sw.pop{animation:popin .5s both}
+@keyframes popin{0%{transform:scale(.82)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+.gctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.gctl-r{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.favs{display:flex;flex-wrap:wrap;gap:16px 14px;border-top:2px dashed var(--blush);padding-top:16px}
+.fav{position:relative;display:grid;gap:6px;justify-items:start}
+.fav-go{display:flex;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;outline:2px solid var(--wine);outline-offset:0;transition:transform .12s}
+.fav-go:hover{transform:translateY(-3px)}
+.fav-go i{display:block;width:28px;height:38px}
+.fav-n{font:700 12px/1 var(--body)}
+.fav-x{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;border:0;background:var(--pink);color:var(--lime);font:800 14px/1 var(--body);cursor:pointer;opacity:0;transition:opacity .12s}
+.fav:hover .fav-x,.fav-x:focus-visible{opacity:1}
+@media (hover:none){.fav-x{opacity:1}}
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:var(--wine);color:var(--lime);padding:15px 26px;border-radius:999px;font:900 18px/1 var(--display);font-variation-settings:var(--fvs);outline:2px solid var(--lime);outline-offset:-5px;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:700px){
+  .swatches{grid-template-columns:1fr;gap:10px}
+  .swc{height:68px;padding:0;align-items:center;justify-content:flex-start;padding-left:26px}
+  .lock{left:auto;right:12px;bottom:auto;top:50%;transform:translateY(-50%);min-width:76px}
+  .gctl-r{margin-left:0}
+}
