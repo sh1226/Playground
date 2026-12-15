@@ -1,42 +1,51 @@
-/* 키보드 피아노
- * 아랫줄  Z X C V B N M ,     = 도 레 미 파 솔 라 시 도   (Z가 맨 아래 도, C4)
- * 가운뎃줄 A S D F G H J K (L ;) = 한 옥타브 위 도부터   (, 와 A 는 같은 도)
- * 윗줄    Q W E R T Y U I O P [ ] = 전부 검은 건반, 낮은 음부터 순서대로
+/* 키보드 피아노: 실제 피아노처럼 "흰 건반 줄" 바로 위 줄이 검은 건반이다.
+ *
+ * 아랫단 (C4 ~ E5)
+ *   흰 건반   Z  X  C  V  B  N  M  ,  .  /      = C D E F G A B C D E
+ *   검은 건반  S  D     G  H  J     L  ;         = C# D#  F# G# A#  C# D#
+ * 윗단 (C5 ~ G6)
+ *   흰 건반   Q  W  E  R  T  Y  U  I  O  P  [  ]  = C D E F G A B C D E F G
+ *   검은 건반  2  3     5  6  7     9  0     =    = C# D#  F# G# A#  C# D#  F#
+ *
+ * 자판 윗줄은 아랫줄보다 반 칸 어긋나 있어서, S 는 Z 와 X 사이, 2 는 Q 와 W 사이에 놓인다.
+ * 그래서 눈으로 보는 위치 그대로 건반을 짚으면 된다. 두 단은 C5~E5 에서 겹친다(양손용).
  */
 (function () {
   'use strict';
   var kb = document.getElementById('kb');
   if (!kb) return;
 
-  var ROW_LOW = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma'];
-  var ROW_MID = ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'];
-  var ROW_BLK = ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'BracketLeft', 'BracketRight'];
-  var LO = 60, HI = 88, BLACK = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 }, STEPS = [0, 2, 4, 5, 7, 9, 11];
-  var NAMES = ['도', '도#', '레', '레#', '미', '파', '파#', '솔', '솔#', '라', '라#', '시'];
-  var FUN = ['좋아, 계속!', '손이 풀리네', '연주회 가자', '리듬 탄다', '분위기 오른다', '이거 재밌다'];
+  var LOWER_WHITE = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash'];
+  var LOWER_BLACK = { KeyS: 61, KeyD: 63, KeyG: 66, KeyH: 68, KeyJ: 70, KeyL: 73, Semicolon: 75 };
+  var UPPER_WHITE = ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'BracketLeft', 'BracketRight'];
+  var UPPER_BLACK = { Digit2: 73, Digit3: 75, Digit5: 78, Digit6: 80, Digit7: 82, Digit9: 85, Digit0: 87, Equal: 90 };
+
+  var LO = 60, HI = 91, BLACK = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 }, STEPS = [0, 2, 4, 5, 7, 9, 11];
+  var NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  var FUN = ['좋아, 계속!', '소리 예쁘다', '손이 풀리네', '리듬 탄다', '반짝반짝'];
 
   function whiteMidi(i) { return 60 + Math.floor(i / 7) * 12 + STEPS[i % 7]; }
+  function noteName(n) { return NAMES[n % 12] + (Math.floor(n / 12) - 1); }
   function label(code) {
     if (code.indexOf('Key') === 0) return code.slice(3);
-    return { Comma: ',', Semicolon: ';', BracketLeft: '[', BracketRight: ']' }[code];
+    if (code.indexOf('Digit') === 0) return code.slice(5);
+    return { Comma: ',', Period: '.', Slash: '/', Semicolon: ';', BracketLeft: '[', BracketRight: ']', Equal: '=' }[code];
   }
 
-  // 키 코드 → 음. e.code 를 쓰니까 한글 입력 상태에서도 된다.
-  var KEYMAP = {}, LABELS = {}, i, m;
-  function bind(code, midi) { KEYMAP[code] = midi; (LABELS[midi] = LABELS[midi] || []).push(label(code)); }
-  ROW_LOW.forEach(function (c, k) { bind(c, whiteMidi(k)); });
-  ROW_MID.forEach(function (c, k) { bind(c, whiteMidi(7 + k)); });
-  var bi = 0;
-  for (m = LO; m <= HI; m++) if (BLACK[m % 12]) bind(ROW_BLK[bi++], m);
+  // 키 코드 → 음. e.code 라서 한글 입력 상태에서도 된다. 아랫단을 먼저 넣으니 LABELS[n][0] 이 아랫단 글자.
+  var KEYMAP = {}, LABELS = {}, m;
+  function bind(code, n) { KEYMAP[code] = n; (LABELS[n] = LABELS[n] || []).push(label(code)); }
+  LOWER_WHITE.forEach(function (c, k) { bind(c, whiteMidi(k)); });
+  Object.keys(LOWER_BLACK).forEach(function (c) { bind(c, LOWER_BLACK[c]); });
+  UPPER_WHITE.forEach(function (c, k) { bind(c, whiteMidi(7 + k)); });
+  Object.keys(UPPER_BLACK).forEach(function (c) { bind(c, UPPER_BLACK[c]); });
 
   // 건반 그리기
   var els = {}, whiteList = [];
   for (m = LO; m <= HI; m++) if (!BLACK[m % 12]) whiteList.push(m);
-  function hueOf(n) { return ((n % 12) * 30 + 340) % 360; }
   function mk(n, cls) {
-    var d = document.createElement('div');
-    d.className = cls; d.dataset.m = n; d.style.setProperty('--h', hueOf(n));
-    var L = LABELS[n] || [];
+    var d = document.createElement('div'), L = LABELS[n] || [];
+    d.className = cls; d.dataset.m = n;
     d.innerHTML = L.length ? '<span class="k1">' + L[L.length - 1] + '</span>' + (L.length > 1 ? '<span class="k2">' + L[0] + '</span>' : '') : '';
     kb.appendChild(d); els[n] = d; return d;
   }
@@ -111,7 +120,7 @@
     var r = els[n].getBoundingClientRect(), x, y, w;
     if (r.bottom < 0 || r.top > innerHeight) { x = (n - LO) / (HI - LO) * innerWidth; y = innerHeight; w = 24; } // 건반이 화면 밖이면 아래에서 솟음
     else { x = r.left + r.width / 2; y = r.top; w = Math.max(r.width * 0.7, 10); }
-    FX.burst(x, y, hueOf(n), w);
+    FX.burst(x, y, w);
   }
   function emit(n, on) { window.dispatchEvent(new CustomEvent('piano:note', { detail: { midi: n, on: on } })); }
 
@@ -129,7 +138,7 @@
   }
   function showNote(n) {
     hits++;
-    msg.innerHTML = NAMES[n % 12] + '<small>' + (LABELS[n] ? '키 ' + LABELS[n].join(' / ') + ' · ' : '') + FUN[hits % FUN.length] + '</small>';
+    msg.innerHTML = noteName(n) + '<small>키 ' + (LABELS[n] || []).join(' / ') + ' · ' + FUN[hits % FUN.length] + '</small>';
   }
 
   function typing(e) {
@@ -158,7 +167,7 @@
 
   // 음색, 볼륨
   var vbox = document.getElementById('voices');
-  [['piano', '피아노'], ['synth', '신스'], ['chip', '8비트'], ['bell', '종소리']].forEach(function (v, idx) {
+  [['piano', 'Piano'], ['synth', 'Synth'], ['chip', '8-bit'], ['bell', 'Bell']].forEach(function (v, idx) {
     var b = document.createElement('button'); b.className = 'chip'; b.textContent = v[1]; b.setAttribute('aria-pressed', idx === 0);
     b.addEventListener('click', function () {
       voice = v[0];
@@ -169,28 +178,28 @@
   });
   document.getElementById('vol').addEventListener('input', function (e) { vol = e.target.value / 100; if (master) master.gain.value = vol * 0.55; });
 
-  // 따라치기: 곡은 C4 기준으로 적고 한 옥타브 올려서 가운뎃줄에 오게 한다
+  // 따라치기: 곡은 전부 C4~D5 안이라 아랫단 흰 건반(Z ~ .)과 검은 건반(G)으로 칠 수 있다
   var SONGS = [
-    ['반짝반짝 작은별', [60,60,67,67,69,69,67,65,65,64,64,62,62,60,67,67,65,65,64,64,62,67,67,65,65,64,64,62,60,60,67,67,69,69,67,65,65,64,64,62,62,60]],
-    ['환희의 송가', [64,64,65,67,67,65,64,62,60,60,62,64,64,62,62,64,64,65,67,67,65,64,62,60,60,62,64,62,60,60]],
-    ['징글벨', [64,64,64,64,64,64,64,67,60,62,64,65,65,65,65,65,64,64,64,64,62,62,64,62,67,64,64,64,64,64,64,64,67,60,62,64,65,65,65,65,65,64,64,64,67,67,65,62,60]],
-    ['생일 축하', [62,62,64,62,67,66,62,62,64,62,69,67,62,62,74,71,67,66,64,72,72,71,67,69,67]]
-  ].map(function (s) { return [s[0], s[1].map(function (n) { return n + 12; })]; });
+    ['Twinkle Twinkle', [60,60,67,67,69,69,67,65,65,64,64,62,62,60,67,67,65,65,64,64,62,67,67,65,65,64,64,62,60,60,67,67,69,69,67,65,65,64,64,62,62,60]],
+    ['Ode to Joy', [64,64,65,67,67,65,64,62,60,60,62,64,64,62,62,64,64,65,67,67,65,64,62,60,60,62,64,62,60,60]],
+    ['Jingle Bells', [64,64,64,64,64,64,64,67,60,62,64,65,65,65,65,65,64,64,64,64,62,62,64,62,67,64,64,64,64,64,64,64,67,60,62,64,65,65,65,65,65,64,64,64,67,67,65,62,60]],
+    ['Happy Birthday', [62,62,64,62,67,66,62,62,64,62,69,67,62,62,74,71,67,66,64,72,72,71,67,69,67]]
+  ];
   var sbox = document.getElementById('songs');
 
   function showNext() {
     Array.prototype.forEach.call(kb.children, function (k) { k.classList.remove('next-key'); });
     if (!guided) return;
-    var n = guided[gi], L = LABELS[n];
+    var n = guided[gi];
     els[n].classList.add('next-key');
-    msg.innerHTML = '<span>' + NAMES[n % 12] + ' <b>' + L[L.length - 1] + '</b></span><div class="prog"><i style="width:' + (gi / guided.length * 100) + '%"></i></div><small>' + gi + ' / ' + guided.length + ' · 틀린 횟수 ' + miss + '</small>';
+    msg.innerHTML = '<span>' + noteName(n) + ' <b>' + LABELS[n][0] + '</b></span><div class="prog"><i style="width:' + (gi / guided.length * 100) + '%"></i></div><small>' + gi + ' / ' + guided.length + ' · 틀린 횟수 ' + miss + '</small>';
   }
   function setSongButtons(active) {
     Array.prototype.forEach.call(sbox.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === active); });
   }
   function startSong(arr, btn) {
     stopAll(); guided = arr; gi = 0; miss = 0; setSongButtons(arr ? btn : null);
-    if (!arr) msg.textContent = '자유롭게 쳐봐!';
+    if (!arr) msg.textContent = 'Play freely!';
     showNext();
   }
   function guidedHit(n) {
@@ -198,7 +207,7 @@
       gi++;
       if (gi >= guided.length) {
         guided = null; showNext(); setSongButtons(null);
-        msg.innerHTML = '완주!<small>틀린 횟수 ' + miss + '번. 곡을 다시 누르면 한 번 더.</small>';
+        msg.innerHTML = 'Bravo!<small>틀린 횟수 ' + miss + '번. 곡을 다시 누르면 한 번 더.</small>';
         if (window.FX) FX.confetti();
         return;
       }
@@ -222,26 +231,26 @@
   recBtn.addEventListener('click', function () {
     stopAll();
     if (!recOn) {
-      recOn = true; rec = []; t0 = performance.now(); recBtn.setAttribute('aria-pressed', true); recBtn.textContent = '녹음 끝내기';
-      msg.innerHTML = '녹음 중<small>마음껏 쳐봐</small>';
+      recOn = true; rec = []; t0 = performance.now(); recBtn.setAttribute('aria-pressed', true); recBtn.textContent = 'Stop rec';
+      msg.innerHTML = 'Recording<small>마음껏 쳐봐</small>';
     } else {
       recOn = false; Object.keys(down).forEach(function (k) { lift(+k); });
-      recBtn.setAttribute('aria-pressed', false); recBtn.textContent = '녹음'; tape = rec;
-      msg.innerHTML = tape.length ? '녹음 끝<small>재생 버튼으로 들어봐</small>' : '아무것도 안 쳤네';
+      recBtn.setAttribute('aria-pressed', false); recBtn.textContent = 'Rec'; tape = rec;
+      msg.innerHTML = tape.length ? 'Saved!<small>Play 버튼으로 들어봐</small>' : 'Nothing yet<small>아무것도 안 쳤네</small>';
     }
     recBtn.blur();
   });
   playBtn.addEventListener('click', function () {
     if (recOn) recBtn.click();
     stopAll(); playBtn.blur();
-    if (!tape.length) { msg.innerHTML = '녹음한 게 없어<small>녹음 먼저!</small>'; return; }
-    guided = null; setSongButtons(null); showNext(); playing = true; msg.innerHTML = '재생 중<small>내 연주</small>';
+    if (!tape.length) { msg.innerHTML = 'Nothing yet<small>녹음 먼저!</small>'; return; }
+    guided = null; setSongButtons(null); showNext(); playing = true; msg.innerHTML = 'Playing<small>내 연주</small>';
     tape.forEach(function (ev) { timers.push(setTimeout(function () { if (ev.d) press(ev.m, true); else lift(ev.m, true); }, ev.t)); });
-    timers.push(setTimeout(function () { playing = false; msg.innerHTML = '끝!<small>또 쳐봐</small>'; }, tape[tape.length - 1].t + 400));
+    timers.push(setTimeout(function () { playing = false; msg.innerHTML = 'The end!<small>또 쳐봐</small>'; }, tape[tape.length - 1].t + 400));
   });
   stopBtn.addEventListener('click', function () {
     if (recOn) recBtn.click();
-    stopAll(); startSong(null, null); stopBtn.blur(); msg.textContent = '아무 키나 눌러봐!';
+    stopAll(); startSong(null, null); stopBtn.blur(); msg.textContent = 'Press any key!';
   });
 
   // 다른 섹션에서 쓸 수 있게 열어둔다 (히어로 미니 건반)
