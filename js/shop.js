@@ -25,12 +25,13 @@
 
   function renderMissions() {
     var html = '';
-    Game.MISSIONS.forEach(function (m) {
-      var cur = Math.min(Game.getStat(m.stat), m.goal), done = Game.missionDone(m), got = Game.missionClaimed(m);
+    Game.missions().forEach(function (m) {
+      var cur = Game.missionProg(m), done = Game.missionDone(m), got = Game.missionClaimed(m);
       html += '<li class="' + (got ? 'got' : done ? 'done' : '') + '"><div><b>' + m.name + '</b><small>' + cur + ' / ' + m.goal + '</small></div>' +
         (got ? '<span class="maxtag">DONE</span>' : '<button class="claim" data-claim="' + m.id + '"' + (done ? '' : ' disabled') + '>+' + m.reward + '</button>') + '</li>';
     });
     missionsEl.innerHTML = html;
+    var h = document.getElementById('missionH'); if (h) h.textContent = 'Missions · Set ' + Game.missionSet();
   }
 
   function renderOdds() {

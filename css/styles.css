@@ -476,3 +476,8 @@ body.modal-open{overflow:hidden}
 .reset:hover{opacity:1}
 [hidden]{display:none!important}
 .mbtns .chip{white-space:nowrap}
+
+#phoneBtn:not([hidden]){animation:bump 1.6s infinite}
+.bump{animation:bump .4s}
+.menu-list li.bandit{background:#ffe3ea;border-radius:10px}
+.window.bad .reel{animation:shake .5s}

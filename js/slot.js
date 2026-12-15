@@ -5,8 +5,8 @@
   var reelsEl = document.getElementById('reels');
   if (!reelsEl) return;
 
-  var SYMS = ['cherry', 'star', 'heart', 'seven', 'lime'];   // 릴에 늘어선 순서 (확률과는 무관)
-  var N = SYMS.length, REPEAT = 4;
+  var LOOT = ['cherry', 'star', 'heart', 'seven', 'lime'];   // 릴에 늘어선 순서 (확률과는 무관)
+  var SYMS = LOOT.slice(), N = SYMS.length, REPEAT = 4, built = false;
   var strips = Array.prototype.slice.call(reelsEl.querySelectorAll('.strip'));
   var msg = document.getElementById('slotMsg');
   var pull = document.getElementById('pull'), lever = document.getElementById('lever'), autoBtn = document.getElementById('auto');
@@ -14,17 +14,27 @@
   var menuList = document.getElementById('menuList');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var reels = strips.map(function (s, i) {
-    for (var k = 0; k < N * REPEAT; k++) {
-      var c = document.createElement('div');
-      c.className = 'cell';
-      c.innerHTML = '<svg class="sym" aria-hidden="true"><use href="#i-' + SYMS[k % N] + '"/></svg>';
-      s.appendChild(c);
-    }
-    return { el: s, p: i * 2 % N, from: 0, to: 0, t0: 0, dur: 0, run: false, lastInt: 0 };
-  });
+  var reels = strips.map(function (s) { return { el: s, p: 0, from: 0, to: 0, t0: 0, dur: 0, run: false, lastInt: 0 }; });
+  // Bandit 은 Due 3부터만 릴에 올라와. 심볼 수가 바뀌면 릴을 다시 만든다
+  function build() {
+    var bandit = Game.banditOn();
+    if (built === bandit) return;
+    built = bandit; SYMS = LOOT.concat(bandit ? ['bandit'] : []); N = SYMS.length;
+    reels.forEach(function (r, i) {
+      r.el.innerHTML = '';
+      for (var k = 0; k < N * REPEAT; k++) {
+        var c = document.createElement('div');
+        c.className = 'cell';
+        c.innerHTML = '<svg class="sym" aria-hidden="true"><use href="#i-' + SYMS[k % N] + '"/></svg>';
+        r.el.appendChild(c);
+      }
+      r.p = i * 2 % N; r.run = false;
+    });
+    paintAll();
+  }
 
   var spinning = false, streak = 0, raf = 0, autoOn = false, result = [0, 0, 0];
+  built = null; build();
 
   function cellH() { return strips[0].firstChild.getBoundingClientRect().height; }
   function paint(r) {
@@ -87,6 +97,7 @@
     if (spinning) return;
     var can = Game.canSpin();
     if (!can.ok) { blocked(can.reason); return; }
+    build();
     var o = Game.odds();
     Game.spend(o.cost);
     spinning = true; Game.stat('spins');
@@ -107,14 +118,28 @@
     raf = requestAnimationFrame(frame);
   }
 
+  // 대각선: 가운데 칸을 기준으로 위아래 이웃 심볼이 보이는 대로 검사
+  function diagonal() {
+    var top = result.map(function (x) { return (x - 1 + N) % N; }), bot = result.map(function (x) { return (x + 1) % N; });
+    var m = result[1];
+    if (top[0] === m && bot[2] === m) return { sym: SYMS[m], up: false };
+    if (bot[0] === m && top[2] === m) return { sym: SYMS[m], up: true };
+    return null;
+  }
   function settle() {
     spinning = false;
     var a = result[0], b = result[1], c = result[2];
     var cherries = result.filter(function (x) { return x === 0; }).length;
-    var o = Game.odds();
-    if (a === b && b === c) {
+    var o = Game.odds(), box0 = reelsEl.getBoundingClientRect();
+    if (a === b && b === c && SYMS[a] === 'bandit') {
+      var lost = Game.steal(); streak = 0;
+      reelsEl.classList.add('bad');
+      setTimeout(function () { reelsEl.classList.remove('bad'); }, 900);
+      say('Bandit! 지갑에서 <span class="cn" style="color:#c2093b">−' + lost + '</span> 뺏겼어. ATM 에 넣어둔 건 안전해.', 'is-near');
+      Sfx.deny();
+    } else if (a === b && b === c) {
       var sym = SYMS[a], pay = Game.payout(sym), jack = sym === 'cherry';
-      streak++; Game.stat('wins'); if (jack) Game.stat('cherryWins'); Game.notePay(pay);
+      streak++; Game.stat('wins'); Game.stat(sym + 'Wins'); Game.notePay(pay);
       reelsEl.classList.add(jack ? 'jack' : 'win');
       say((jack ? 'Cherry jackpot! ' : Game.NAME[sym] + ' triple! ') + coinsTxt(pay), 'is-win');
       Sfx.win(jack); Game.add(pay);
@@ -123,7 +148,15 @@
       if (jack) setTimeout(FX.confetti, 250);
     } else {
       streak = 0;
-      if (cherries === 2) { say('Two cherries! ' + coinsTxt(o.tea), 'is-near'); Sfx.meh(); Game.add(o.tea); }
+      var diag = diagonal();
+      if (diag) {
+        var dp = Game.diagPay(diag.sym); Game.stat('diag');
+        say('Diagonal ' + Game.NAME[diag.sym] + '! ' + coinsTxt(dp), 'is-win');
+        Sfx.win(false); Game.add(dp);
+        [1 / 6, 3 / 6, 5 / 6].forEach(function (f, i) {
+          setTimeout(function () { FX.burst(box0.left + box0.width * f, box0.top + box0.height * (diag.up ? 1 - f : f), 14); }, i * 100);
+        });
+      } else if (cherries === 2) { say('Two cherries! ' + coinsTxt(o.tea), 'is-near'); Sfx.meh(); Game.add(o.tea); }
       else say(['Try again!', 'Once more?', 'Almost, maybe.', 'The cherries are shy.'][Game.getStat('spins') % 4]);
     }
     Game.afterSpin();
@@ -143,13 +176,16 @@
       html += '<li><svg class="msym" aria-hidden="true"><use href="#i-' + s + '"/></svg><span class="mname">' + Game.NAME[s] +
         '</span><b class="mpay">' + Game.payout(s) + '</b><span class="mshare">' + Math.round(o.share[s] * 100) + '%</span></li>';
     });
+    if (Game.banditOn()) html += '<li class="bandit"><svg class="msym" aria-hidden="true"><use href="#i-bandit"/></svg><span class="mname">Bandit</span><b class="mpay">−25%</b><span class="mshare">' + Math.round(o.share.bandit * 100) + '%</span></li>';
     menuList.innerHTML = html;
+    document.getElementById('menuDiag').textContent = Math.round(Game.DIAG * 100);
     document.getElementById('menuTea').textContent = o.tea;
     document.getElementById('menuJp').textContent = (o.jp * 100).toFixed(1) + '%';
     document.getElementById('menuCost').textContent = o.cost;
   }
   function refresh() {
     var o = Game.odds(), can = Game.canSpin();
+    if (!spinning) build();
     pull.disabled = spinning || !can.ok;
     pull.innerHTML = can.ok ? 'Pull! <small>−' + o.cost + '</small>' : { coins: 'Need coins', due: 'Deadline!', over: 'Game over', won: 'Cleared!' }[can.reason];
     sSpins.textContent = Game.getStat('spins'); sWins.textContent = Game.getStat('wins'); sStreak.textContent = streak;

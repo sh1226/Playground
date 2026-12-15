@@ -28,7 +28,7 @@
     else if (ph === 'due') m = need ? '마감이야! ' + fmt(need) + ' 코인이 모자라. 입금하거나 피아노, 가챠로 더 벌어와.' : '목표 충족! Settle 을 눌러서 마감을 넘겨.';
     else if (!need) m = '목표를 채웠어. 지금 Pay now 하면 남은 라운드만큼 보너스야.';
     else if (R.round === Game.ROUNDS) m = '마지막 라운드야! 아직 ' + fmt(need) + ' 코인이 모자라.';
-    else m = fmt(need) + ' 코인 더 넣으면 돼. 입금한 건 못 꺼내지만 라운드마다 이자 ' + Math.round(Game.INTEREST * 100) + '%가 붙어.';
+    else m = fmt(need) + ' 코인 더 넣으면 돼. 입금한 건 못 꺼내지만 라운드가 끝날 때마다 이자 ' + Math.round(Game.INTEREST * 100) + '%가 붙어' + (R.atm ? ' (다음 이자 +' + Math.max(1, Math.round(R.atm * Game.INTEREST)) + ').' : '.');
     var me = $('atmMsg'); me.textContent = m; me.className = 'atm-msg' + ((ph === 'due' && need) || (ph === 'play' && R.round === Game.ROUNDS && need) ? ' warn' : '');
 
     var playing = ph === 'play' || ph === 'due';
@@ -77,6 +77,7 @@
     else if (k === 'clear') {
       mcard.innerHTML = '<p class="meyebrow">Cherry Bank</p><h2>' + (data ? 'Due ' + data.cleared + ' cleared!' : 'Phone bonus') + '</h2>' +
         (data ? '<p>마감을 넘겼어. 보너스 <b class="cn">+' + fmt(data.bonus) + '</b>' + (data.early ? ' (일찍 끝낸 보너스 포함)' : '') + '</p>' : '<p>전화가 왔어. 하나 골라봐.</p>') +
+        (data && R.due === 3 ? '<p class="mwarn">Due 3부터 Bandit 이 나와! Bandit 잭팟이 걸리면 지갑 코인을 뺏겨. ATM 에 넣어둔 건 안전해.</p>' : '') +
         perksHtml(R) + '<div class="mbtns"><button class="chip chip--stop" data-act="close">' + (R.phone ? 'Later' : 'Continue') + '</button></div>';
     } else if (k === 'over') {
       mcard.innerHTML = '<p class="meyebrow">Cherry Bank</p><h2>Account closed!</h2><p>Due ' + R.due + ' 마감에 ATM 이 삐- 소리를 내고 닫혀버렸어. 오늘은 여기까지!</p>' + summary() + '<div class="mbtns"><button class="pill" data-act="newrun">Try again</button></div>';
@@ -89,6 +90,7 @@
   }
   function close() { modal.hidden = true; kind = null; document.body.classList.remove('modal-open'); }
 
+  function pulse() { var b = $('phoneBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
   function clearFlow(res) {
     if (!res) return;
     Sfx.win(false); if (window.FX) FX.confetti();
@@ -101,7 +103,7 @@
     if (b.dataset.dep) { depositBtn(b); return; }
     if (b.dataset.perk) { if (Game.pickPerk(b.dataset.perk)) { Sfx.buy(); close(); toast('전화 보너스 적용!'); } return; }
     var a = b.dataset.act;
-    if (a === 'close') close();
+    if (a === 'close') { var later = kind === 'clear' && Game.run().phone; close(); if (later) { toast('Phone bonus 버튼으로 다시 열 수 있어. 다음 마감을 넘기면 사라져!'); pulse(); } }
     else if (a === 'settle') { close(); var r = Game.settle(); if (r && r.ok) clearFlow(r.res); }
     else if (a === 'newrun') { Game.newRun(false); close(); }
     else if (a === 'nextloop') { Game.newRun(true); close(); }
@@ -125,6 +127,11 @@
     Sfx.deny(); toast('마지막 라운드야! 목표 코인이 아직 모자라.');
     var c = $('atm'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
   });
+  window.addEventListener('game:interest', function (e) {
+    toast('이자 +' + e.detail + ' (ATM)');
+    var f = $('atmBal'); f.classList.remove('bump'); void f.offsetWidth; f.classList.add('bump');
+  });
+  window.addEventListener('game:newmissions', function (e) { toast('미션 완료! 새 미션 Set ' + e.detail + ' 도착'); });
   window.addEventListener('game:change', render);
   render();
   var p0 = Game.run().phase; if (p0 === 'due' || p0 === 'over' || p0 === 'won') setTimeout(function () { open(p0); }, 600);

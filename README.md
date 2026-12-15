@@ -89,3 +89,5 @@ git push -u origin main
 - 목표를 일찍 채우면 Pay now 로 보너스, 못 채우고 마감이 끝나면 계정이 닫히고(New run) 결과가 나와.
 - 클리어하면 전화 보너스 3개 중 1개 선택(다음 마감을 넘기면 사라져). 전부 넘기면 Next loop 로 목표가 커져.
 - 규칙 숫자는 `js/game.js` 맨 위(TARGETS, ROUNDS, ROUND_SPINS, INTEREST, 배당 등)에서 고쳐. 저장 키는 `playground.game.v2`.
+- 대각선 3개(같은 심볼)는 그 심볼 잭팟의 15%. Due 3부터 Bandit 이 나오고, Bandit 잭팟이면 지갑의 25%(최소 10)를 뺏겨. 상점의 Padlock 으로 줄일 수 있어.
+- 미션을 8개 다 받으면 새 세트로 바뀌어.
